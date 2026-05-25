@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MercyFuture Foundation — Changing Lives Through Giving</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F3F0FA;
+    --warm-white: #F8F6FD;
+    --ink: #120D2A;
+    --ink-mid: #2E1D5E;
+    --ink-light: #6B58A0;
+    --rust: #7C3AED;
+    --rust-light: #9B5CF6;
+    --gold: #C084FC;
+    --sage: #5B21B6;
+    --border: rgba(18,13,42,0.12);
+    --border-strong: rgba(18,13,42,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em;
+    color: var(--ink); text-decoration: none;
+  }
+  .nav-logo span { color: var(--rust); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--ink-light); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+  .nav-cta {
+    background: var(--rust); color: white;
+    padding: 0.6rem 1.5rem; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--rust-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; padding: 8rem 4rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: var(--ink);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--rust); font-weight: 500; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 2rem; height: 1px; background: var(--rust);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--ink); margin-bottom: 1.5rem;
+  }
+  .hero-title em { color: var(--rust); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--ink-light); max-width: 30rem;
+    line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--rust); color: white;
+    padding: 0.9rem 2rem; border-radius: 2px;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rust-light); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--ink); border-bottom: 1px solid var(--border-strong);
+    font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--rust); border-color: var(--rust); }
+
+  .hero-visual { position: relative; z-index: 1; height: 70vh; min-height: 500px; }
+  .hero-img-main {
+    position: absolute; top: 0; right: -4rem;
+    width: 90%; height: 80%;
+    object-fit: cover;
+    border: 4px solid rgba(255,255,255,0.08);
+  }
+  .hero-img-accent {
+    position: absolute; bottom: 0; left: 0;
+    width: 55%; height: 50%;
+    object-fit: cover;
+    border: 4px solid var(--cream);
+  }
+  .hero-stat-card {
+    position: absolute; bottom: 2rem; right: 0;
+    background: var(--rust); color: white; padding: 1.5rem 2rem; min-width: 180px;
+  }
+  .hero-stat-card .num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; line-height: 1; }
+  .hero-stat-card .label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; margin-top: 0.25rem; }
+
+  .stats-strip {
+    background: var(--ink); color: white;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 2.5rem 3rem; border-right: 1px solid rgba(255,255,255,0.1); text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.5rem; }
+
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--rust); font-weight: 500; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before { content: ''; display: block; width: 1.5rem; height: 1px; background: var(--rust); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.2;
+    color: var(--ink); max-width: 36rem;
+  }
+  .section-title em { font-style: italic; color: var(--rust); }
+
+  .about { background: var(--warm-white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; margin-top: 4rem; }
+  .about-img-wrap { position: relative; }
+  .about-img-main { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+  .about-img-tag {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: #5B21B6; color: white; padding: 1.25rem 1.75rem;
+    font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; font-style: italic;
+  }
+  .about-body { font-size: 1rem; color: var(--ink-light); line-height: 1.9; font-weight: 300; margin: 1.5rem 0 2.5rem; }
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .pillar { padding: 1.25rem; border-left: 3px solid var(--rust); background: var(--cream); }
+  .pillar-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .pillar-title { font-weight: 500; font-size: 0.9rem; color: var(--ink); margin-bottom: 0.25rem; }
+  .pillar-desc { font-size: 0.8rem; color: var(--ink-light); line-height: 1.6; }
+
+  .causes { background: var(--cream); }
+  .causes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4rem; }
+  .cause-card { background: var(--warm-white); position: relative; overflow: hidden; }
+  .cause-img-wrap { overflow: hidden; aspect-ratio: 4/3; }
+  .cause-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+  .cause-card:hover .cause-img { transform: scale(1.04); }
+  .cause-body { padding: 1.75rem; }
+  .cause-tag { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); font-weight: 500; margin-bottom: 0.5rem; }
+  .cause-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .cause-progress-wrap { margin: 1rem 0; }
+  .cause-progress-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .cause-progress-fill { height: 100%; background: var(--rust); border-radius: 2px; }
+  .cause-amounts { display: flex; justify-content: space-between; font-size: 0.8rem; margin-top: 0.5rem; color: var(--ink-light); }
+  .cause-amounts strong { color: var(--ink); }
+  .cause-link {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--rust); text-decoration: none; font-weight: 500;
+    border-bottom: 1px solid transparent; transition: border-color 0.2s;
+  }
+  .cause-link:hover { border-color: var(--rust); }
+
+  .how { background: var(--ink); color: white; }
+  .how .section-title { color: white; max-width: 28rem; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 4rem; }
+  .step { padding: 3rem 2rem; border-right: 1px solid rgba(255,255,255,0.1); position: relative; }
+  .step:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900;
+    color: rgba(255,255,255,0.08); line-height: 1; position: absolute; top: 1.5rem; right: 1.5rem;
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 1.25rem; }
+  .step-title { font-weight: 500; font-size: 1rem; margin-bottom: 0.75rem; }
+  .step-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.75; font-weight: 300; }
+
+  .stories { background: var(--warm-white); }
+  .stories-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2px; margin-top: 4rem; }
+  .story-feature {
+    background: var(--ink); color: white; padding: 3.5rem;
+    position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 500px;
+    overflow: hidden;
+  }
+  .story-feature-bg { position: absolute; inset: 0; object-fit: cover; width: 100%; height: 100%; opacity: 0.25; }
+  .story-feature-content { position: relative; z-index: 1; }
+  .story-tag { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1rem; }
+  .story-quote {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.35rem; line-height: 1.55; margin-bottom: 1.5rem;
+    border-left: 3px solid var(--rust); padding-left: 1.25rem;
+  }
+  .story-author { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
+  .story-author strong { color: white; }
+  .stories-side { display: grid; grid-template-rows: 1fr 1fr; gap: 2px; }
+  .story-card { background: var(--cream); padding: 2.5rem; display: flex; flex-direction: column; justify-content: flex-end; }
+  .story-card-img-wrap { overflow: hidden; aspect-ratio: 16/7; margin-bottom: 1.5rem; }
+  .story-card-img { width: 100%; height: 100%; object-fit: cover; }
+  .story-card .story-tag { color: #7C3AED; }
+  .story-card .story-quote { font-size: 1.05rem; border-left-color: #7C3AED; }
+  .story-card .story-author { color: var(--ink-light); }
+  .story-card .story-author strong { color: var(--ink); }
+
+  .testimonials { background: var(--cream); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+  .testi-card { background: var(--warm-white); padding: 2rem; border-top: 3px solid var(--rust); }
+  .testi-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; line-height: 1.75; color: var(--ink-mid); margin-bottom: 1.5rem; }
+  .testi-author { display: flex; align-items: center; gap: 0.75rem; }
+  .testi-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--rust); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 500; flex-shrink: 0; }
+  .testi-name { font-size: 0.85rem; font-weight: 500; color: var(--ink); }
+  .testi-role { font-size: 0.75rem; color: var(--ink-light); }
+
+  .donate { background: var(--rust); color: white; }
+  .donate .section-label { color: rgba(255,255,255,0.6); }
+  .donate .section-label::before { background: rgba(255,255,255,0.4); }
+  .donate .section-title { color: white; max-width: 30rem; }
+  .donate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; margin-top: 4rem; }
+  .donate-body { font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.8; font-weight: 300; margin: 1.5rem 0 2rem; }
+  .donate-amounts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+  .donate-btn {
+    padding: 0.6rem 1.25rem; border: 1px solid rgba(255,255,255,0.4);
+    background: transparent; color: white; cursor: pointer;
+    font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s; border-radius: 2px;
+  }
+  .donate-btn:hover, .donate-btn.active { background: rgba(255,255,255,0.2); border-color: white; }
+  .donate-custom { display: flex; align-items: center; gap: 0; margin-bottom: 2rem; }
+  .donate-custom-prefix { background: rgba(0,0,0,0.2); color: white; padding: 0.75rem 1rem; font-size: 1rem; border: 1px solid rgba(255,255,255,0.3); border-right: none; }
+  .donate-custom input { background: rgba(0,0,0,0.1); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 0.75rem 1rem; font-size: 1rem; flex: 1; outline: none; font-family: 'DM Sans', sans-serif; }
+  .donate-custom input::placeholder { color: rgba(255,255,255,0.4); }
+  .donate-submit {
+    background: white; color: var(--rust); border: none;
+    padding: 1rem 2.5rem; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s, transform 0.15s; font-family: 'DM Sans', sans-serif;
+  }
+  .donate-submit:hover { background: var(--cream); transform: translateY(-1px); }
+  .donate-note { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 0.75rem; }
+  .donate-visual { position: relative; }
+  .donate-img-wrap { overflow: hidden; aspect-ratio: 4/5; }
+  .donate-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+  .donate-badge { position: absolute; bottom: 2rem; left: -2rem; background: var(--ink); color: white; padding: 1.25rem 1.75rem; }
+  .donate-badge .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
+  .donate-badge .lbl { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 0.25rem; }
+
+  .volunteer { background: var(--warm-white); }
+  .volunteer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; margin-top: 4rem; }
+  .volunteer-body { font-size: 1rem; color: var(--ink-light); line-height: 1.8; font-weight: 300; margin: 1.5rem 0 2rem; }
+  .volunteer-perks { list-style: none; margin-bottom: 2.5rem; }
+  .volunteer-perks li { display: flex; gap: 1rem; align-items: flex-start; padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--ink-mid); }
+  .volunteer-perks li::before { content: '✦'; color: var(--rust); font-size: 0.6rem; margin-top: 5px; flex-shrink: 0; }
+  .vol-form { background: var(--cream); padding: 2.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); font-weight: 500; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: white; border: 1px solid var(--border-strong);
+    padding: 0.75rem 1rem; font-size: 0.9rem; color: var(--ink);
+    font-family: 'DM Sans', sans-serif; outline: none;
+    transition: border-color 0.2s; border-radius: 0;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--rust); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit {
+    background: var(--ink); color: white; border: none;
+    padding: 0.9rem 2rem; font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: background 0.2s; width: 100%;
+  }
+  .form-submit:hover { background: var(--rust); }
+
+  footer { background: var(--ink); color: rgba(255,255,255,0.7); padding: 5rem 4rem 2rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+  .footer-brand span { color: var(--rust); font-style: italic; }
+  .footer-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.95rem; color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 22rem; }
+  .footer-col-title { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1.25rem; font-weight: 500; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a { font-size: 0.875rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-contact-item { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 0.75rem; font-size: 0.875rem; }
+  .footer-contact-item a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-contact-item a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+  .announce { background: #4C1D95; color: white; text-align: center; padding: 0.6rem 1rem; font-size: 0.8rem; letter-spacing: 0.05em; }
+  .announce a { color: #E9D5FF; font-weight: 500; text-decoration: none; }
+
+  /* Image error styling - shows a tasteful placeholder */
+  img.img-error { filter: grayscale(1) opacity(0.15); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero::before { width: 100%; height: 55%; top: auto; bottom: 0; opacity: 0.3; }
+    .hero-visual { height: 50vw; min-height: 260px; }
+    .hero-img-main { right: 0; width: 100%; }
+    .about-grid, .donate-grid, .volunteer-grid, .causes-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .stories-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .stats-strip { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">
+  ❤️ Help us reach 2,000 meals this Christmas — <a href="#donate">Donate now and change a life today</a>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo"><span>Mercy</span>Future Foundation</a>
+  <ul class="nav-links">
+    <li><a href="#about">Mission</a></li>
+    <li><a href="#causes">Causes</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#donate" class="nav-cta">Donate Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Accra, Ghana · Est. 2016</div>
+    <h1 class="hero-title">
+      Giving to<br>Those in Need<br><em>Changes Lives</em>
+    </h1>
+    <p class="hero-sub">MercyFuture Foundation lifts communities out of hunger, poverty, and hopelessness — one act of generosity at a time.</p>
+    <div class="hero-actions">
+      <a href="#donate" class="btn-primary">Donate Today</a>
+      <a href="#about" class="btn-ghost">Learn Our Story</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img
+      src="https://mercyfuturefoundation.org/wp-content/uploads/2026/05/WhatsApp-Image-2026-03-30-at-07.57.27.jpeg"
+      data-fallback="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=900&q=80"
+      alt="Community outreach" class="hero-img-main" onerror="useFallback(this)">
+    <img
+      src="https://mercyfuturefoundation.org/wp-content/uploads/2026/05/IMG_6959.JPG.jpeg"
+      data-fallback="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&q=80"
+      alt="Feeding the needy" class="hero-img-accent" onerror="useFallback(this)">
+    <div class="hero-stat-card">
+      <div class="num">8,000+</div>
+      <div class="label">Meals Served</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item"><div class="stat-num">8,000+</div><div class="stat-label">Meals Served</div></div>
+  <div class="stat-item"><div class="stat-num">3,400+</div><div class="stat-label">Lives Touched</div></div>
+  <div class="stat-item"><div class="stat-num">18</div><div class="stat-label">Communities</div></div>
+  <div class="stat-item"><div class="stat-num">8+</div><div class="stat-label">Years Active</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">Who We Are</div>
+  <h2 class="section-title">Compassion in Action, <em>Every Single Day</em></h2>
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img
+        src="https://mercyfuturefoundation.org/wp-content/uploads/2026/05/WhatsApp-Image-2026-03-30-at-07.02.04.jpeg"
+        data-fallback="https://images.unsplash.com/photo-1594708767771-a7502209ff51?w=800&q=80"
+        alt="Volunteers at work" class="about-img-main" onerror="useFallback(this)">
+      <div class="about-img-tag">8+ Years<br>of Service</div>
+    </div>
+    <div>
+      <p class="about-body">Mercy Future Foundation was born from a simple yet powerful conviction — that no person should go to bed hungry, and that every child deserves a future full of hope. We work tirelessly across Ghana to provide food, education support, and dignity to those who need it most.</p>
+      <p class="about-body" style="margin-top:-1rem;">We believe sustainable change comes not from charity alone, but from empowering communities to build better futures for themselves — with love, resources, and unwavering commitment as our foundation.</p>
+      <div class="pillars">
+        <div class="pillar"><div class="pillar-icon">🍲</div><div class="pillar-title">Feed the Hungry</div><div class="pillar-desc">Daily meal programmes and emergency food relief for families in crisis.</div></div>
+        <div class="pillar"><div class="pillar-icon">📚</div><div class="pillar-title">Educate Children</div><div class="pillar-desc">Scholarships and mentorship for children from underserved communities.</div></div>
+        <div class="pillar"><div class="pillar-icon">🏥</div><div class="pillar-title">Health Support</div><div class="pillar-desc">Free medical outreaches and health education in rural communities.</div></div>
+        <div class="pillar"><div class="pillar-icon">💪</div><div class="pillar-title">Empower Families</div><div class="pillar-desc">Skills training and livelihood programmes for vulnerable families.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAUSES -->
+<section class="causes" id="causes">
+  <div class="section-label">Our Causes</div>
+  <h2 class="section-title">Where Your <em>Giving Goes</em></h2>
+  <div class="causes-grid">
+    <div class="cause-card">
+      <div class="cause-img-wrap">
+        <img
+          src="https://mercyfuturefoundation.org/wp-content/uploads/2026/05/IMG_6766.JPG.jpeg"
+          data-fallback="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800&q=80"
+          alt="Hunger relief drive" class="cause-img" onerror="useFallback(this)">
+      </div>
+      <div class="cause-body">
+        <div class="cause-tag">Food & Nutrition</div>
+        <div class="cause-title">Easter Hunger Relief Drive</div>
+        <p style="font-size:0.85rem;color:var(--ink-light);line-height:1.7;">Providing hot meals, food packs, and clean water to thousands of families living in extreme poverty across Accra.</p>
+        <div class="cause-progress-wrap">
+          <div class="cause-progress-bar"><div class="cause-progress-fill" style="width:54%"></div></div>
+          <div class="cause-amounts"><span><strong>GH₵ 10,800</strong> raised</span><span>Goal: GH₵ 20,000</span></div>
+        </div>
+        <a href="#donate" class="cause-link">Support This Cause →</a>
+      </div>
+    </div>
+    <div class="cause-card">
+      <div class="cause-img-wrap">
+        <img
+          src="https://mercyfuturefoundation.org/wp-content/uploads/2026/05/WhatsApp-Image-2026-03-30-at-11.17.35.jpeg"
+          data-fallback="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80"
+          alt="Back to school campaign" class="cause-img" onerror="useFallback(this)">
+      </div>
+      <div class="cause-body">
+        <div class="cause-tag">Education</div>
+        <div class="cause-title">Back to School Kits Campaign</div>
+        <p style="font-size:0.85rem;color:var(--ink-light);line-height:1.7;">Equipping 500 children from low-income families with school bags, books, stationery, and uniforms.</p>
+        <div class="cause-progress-wrap">
+          <div class="cause-progress-bar"><div class="cause-progress-fill" style="width:58%"></div></div>
+          <div class="cause-amounts"><span><strong>GH₵ 17,400</strong> raised</span><span>Goal: GH₵ 30,000</span></div>
+        </div>
+        <a href="#donate" class="cause-link">Support This Cause →</a>
+      </div>
+    </div>
+    <div class="cause-card">
+      <div class="cause-img-wrap">
+        <img
+          src="https://mercyfuturefoundation.org/wp-content/uploads/2026/05/IMG_6769.JPG.jpeg"
+          data-fallback="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80"
+          alt="Medical outreach programme" class="cause-img" onerror="useFallback(this)">
+      </div>
+      <div class="cause-body">
+        <div class="cause-tag">Healthcare</div>
+        <div class="cause-title">Free Medical Outreach Programme</div>
+        <p style="font-size:0.85rem;color:var(--ink-light);line-height:1.7;">Bringing free screenings, medications, and health education to rural communities lacking affordable care.</p>
+        <div class="cause-progress-wrap">
+          <div class="cause-progress-bar"><div class="cause-progress-fill" style="width:41%"></div></div>
+          <div class="cause-amounts"><span><strong>GH₵ 12,300</strong> raised</span><span>Goal: GH₵ 30,000</span></div>
+        </div>
+        <a href="#donate" class="cause-link">Support This Cause →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">Simple. Transparent. <em>Impactful.</em></h2>
+  <div class="steps">
+    <div class="step"><span class="step-num">01</span><div class="step-icon">💳</div><div class="step-title">You Donate</div><p class="step-desc">Give any amount via mobile money or bank transfer. Every cedi counts and is acknowledged with gratitude.</p></div>
+    <div class="step"><span class="step-num">02</span><div class="step-icon">🔍</div><div class="step-title">We Identify Need</div><p class="step-desc">Our team identifies families and communities most in need and verifies eligibility for our programmes.</p></div>
+    <div class="step"><span class="step-num">03</span><div class="step-icon">🚚</div><div class="step-title">Aid is Delivered</div><p class="step-desc">Meals, supplies, medical care, and support are delivered directly to beneficiaries with care and dignity.</p></div>
+    <div class="step"><span class="step-num">04</span><div class="step-icon">📸</div><div class="step-title">You See Impact</div><p class="step-desc">We share regular updates, photos, and reports so you always know how your gift changed a life.</p></div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories" id="stories">
+  <div class="section-label">Real Stories</div>
+  <h2 class="section-title">Lives That Have Been <em>Changed</em></h2>
+  <div class="stories-grid">
+    <div class="story-feature">
+      <img
+        src="https://mercyfuturefoundation.org/wp-content/uploads/2026/05/MENSTRUAL_DAY_edited.jpeg"
+        data-fallback="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=800&q=80"
+        alt="" class="story-feature-bg" onerror="useFallback(this)">
+      <div class="story-feature-content">
+        <div class="story-tag">Food Relief — Nima, Accra</div>
+        <blockquote class="story-quote">"For the first time in weeks, my children slept with full stomachs."</blockquote>
+        <div class="story-author"><strong>Akosua Mensah</strong> · Single mother of four</div>
+      </div>
+    </div>
+    <div class="stories-side">
+      <div class="story-card">
+        <div class="story-card-img-wrap">
+          <img
+            src="https://mercyfuturefoundation.org/wp-content/uploads/2026/05/WhatsApp-Image-2026-03-30-at-11.06.29.jpeg"
+            data-fallback="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=900&q=80"
+            alt="Education story" class="story-card-img" onerror="useFallback(this)">
+        </div>
+        <div class="story-tag">Education — Volta Region</div>
+        <blockquote class="story-quote">"My bag and books came from people who love without knowing me."</blockquote>
+        <div class="story-author"><strong>Emmanuel Kumi</strong>, Age 9 · Student</div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-img-wrap">
+          <img
+            src="https://mercyfuturefoundation.org/wp-content/uploads/2026/05/MENSTRUAL_HYGIENE_DAY_navy.png"
+            data-fallback="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&q=80"
+            alt="Healthcare story" class="story-card-img" onerror="useFallback(this)">
+        </div>
+        <div class="story-tag">Healthcare — Eastern Region</div>
+        <blockquote class="story-quote">"I had not seen a doctor in 4 years. MercyFuture came to me."</blockquote>
+        <div class="story-author"><strong>Maame Yaa</strong>, Age 78 · Beneficiary</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">Voices of Gratitude</div>
+  <h2 class="section-title">What People <em>Say</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="testi-quote">"I have volunteered with MercyFuture for two years and I have never witnessed an organisation with such a genuine heart. Every activity is carried out with love, humility, and purpose."</p>
+      <div class="testi-author"><div class="testi-avatar">KA</div><div><div class="testi-name">Adwoa K.</div><div class="testi-role">Volunteer, Accra</div></div></div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"Donating to MercyFuture is the best decision I make every month. The team sends me updates and photos of exactly how my money was used. I can see the smiles. That means everything."</p>
+      <div class="testi-author"><div class="testi-avatar">AB</div><div><div class="testi-name">Abena Boateng</div><div class="testi-role">Monthly Donor, Kumasi</div></div></div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"Our church partnered with MercyFuture for a community outreach and the organisation, execution, and heart they brought was extraordinary. We will keep supporting this important work."</p>
+      <div class="testi-author"><div class="testi-avatar" style="background:#5B21B6;">PA</div><div><div class="testi-name">Pastor Emmanuel Adu</div><div class="testi-role">Church Partner, Tema</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="donate" id="donate">
+  <div class="section-label">Make a Difference</div>
+  <h2 class="section-title">Your Gift <em>Changes a Life</em> Today</h2>
+  <div class="donate-grid">
+    <div>
+      <p class="donate-body">Every cedi you give goes directly to families in need across Ghana — funding meals, school supplies, and medical care for those who have nothing.</p>
+      <div class="donate-amounts">
+        <button class="donate-btn" onclick="setAmount(50,this)">GH₵ 50</button>
+        <button class="donate-btn active" onclick="setAmount(100,this)">GH₵ 100</button>
+        <button class="donate-btn" onclick="setAmount(200,this)">GH₵ 200</button>
+        <button class="donate-btn" onclick="setAmount(500,this)">GH₵ 500</button>
+        <button class="donate-btn" onclick="setAmount(1000,this)">GH₵ 1,000</button>
+      </div>
+      <div class="donate-custom">
+        <span class="donate-custom-prefix">GH₵</span>
+        <input type="number" id="custom-amount" placeholder="Other amount" min="1">
+      </div>
+      <p id="impact-msg" style="font-size:0.82rem;color:rgba(255,255,255,0.65);margin-bottom:1.25rem;">GH₵ 100 feeds a family for a week</p>
+      <button class="donate-submit" onclick="handleDonate()">Donate Now — GH₵ <span id="btn-amount">100</span></button>
+      <p class="donate-note">Secure payment via MTN MoMo · Vodafone Cash · AirtelTigo · Bank Card · Hubtel</p>
+      <p class="donate-note" style="margin-top:1rem;">Call or WhatsApp: <strong><a href="tel:0549627762" style="color:rgba(255,255,255,0.8);">0549 627 762</a></strong> or <strong><a href="tel:0539857819" style="color:rgba(255,255,255,0.8);">0539 857 819</a></strong></p>
+    </div>
+    <div class="donate-visual">
+      <div class="donate-img-wrap">
+        <img
+          src="https://mercyfuturefoundation.org/wp-content/uploads/2026/05/WhatsApp-Image-2026-03-30-at-07.02.04.jpeg"
+          data-fallback="https://images.unsplash.com/photo-1594708767771-a7502209ff51?w=800&q=80"
+          alt="Volunteers making a difference" class="donate-img" onerror="useFallback(this)">
+      </div>
+      <div class="donate-badge"><div class="num">10+</div><div class="lbl">Active Volunteers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section class="volunteer" id="volunteer">
+  <div class="section-label">Get Involved</div>
+  <h2 class="section-title">Volunteer With Us & <em>Change Lives</em></h2>
+  <div class="volunteer-grid">
+    <div>
+      <p class="volunteer-body">You don't have to be wealthy to make a difference. Your time, skills, and presence are just as powerful as any donation. Join our growing team of passionate volunteers across Ghana.</p>
+      <ul class="volunteer-perks">
+        <li>Flexible time commitment — volunteer weekly, monthly, or for specific events at your own pace.</li>
+        <li>All skills welcome — medical, teaching, cooking, logistics, photography, and more.</li>
+        <li>Certificate & recognition — receive a volunteer certificate and be celebrated in our annual report.</li>
+        <li>Real community impact — see the direct results of your contribution in the lives of families.</li>
+      </ul>
+    </div>
+    <div class="vol-form">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Kwame"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Asante"></div>
+      </div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="055 000 0000"></div>
+      <div class="form-group">
+        <label>Area of Interest</label>
+        <select>
+          <option value="">Select an area...</option>
+          <option>Food Distribution</option>
+          <option>Education & Tutoring</option>
+          <option>Medical Outreach</option>
+          <option>Logistics & Planning</option>
+          <option>Photography & Media</option>
+          <option>General Support</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Why do you want to volunteer?</label><textarea placeholder="Tell us a little about yourself..."></textarea></div>
+      <button class="form-submit" onclick="handleVolunteer()">Submit Volunteer Application</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand"><span>Mercy</span>Future Foundation</div>
+      <p class="footer-tagline">"Giving up food is great, but giving to those in need changes lives." — Serving communities across Ghana with food, education, healthcare, and hope.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Our Work</div>
+      <ul class="footer-links">
+        <li><a href="#causes">Food Relief</a></li>
+        <li><a href="#causes">Education</a></li>
+        <li><a href="#causes">Healthcare</a></li>
+        <li><a href="#causes">Family Empowerment</a></li>
+        <li><a href="#stories">Impact Stories</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Get Involved</div>
+      <ul class="footer-links">
+        <li><a href="#donate">Donate Now</a></li>
+        <li><a href="#volunteer">Volunteer</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#">Annual Report</a></li>
+        <li><a href="#">Partner With Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact Us</div>
+      <div class="footer-contact-item">📞 <a href="tel:0549627762">0549 627 762</a></div>
+      <div class="footer-contact-item">📞 <a href="tel:0539857819">0539 857 819</a></div>
+      <div class="footer-contact-item">📧 <a href="mailto:info@mercyfuturefoundation.org">info@mercyfuturefoundation.org</a></div>
+      <div class="footer-contact-item">📍 Accra, Ghana</div>
+      <div class="footer-contact-item">🕐 Mon–Sat: 8am – 6pm</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 MercyFuture Foundation. Made with ♥ for those in need.</span>
+    <span>
+      <a href="#" style="color:rgba(255,255,255,0.35);text-decoration:none;">Privacy Policy</a> ·
+      <a href="#" style="color:rgba(255,255,255,0.35);text-decoration:none;">Terms</a> ·
+      <a href="#" style="color:rgba(255,255,255,0.35);text-decoration:none;">Donation Policy</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  /* ---- Image fallback ---- */
+  function useFallback(img) {
+    var fb = img.getAttribute('data-fallback');
+    if (fb && img.src !== fb) {
+      img.src = fb;
+    }
+  }
+
+  /* ---- Donate widget ---- */
+  var currentAmount = 100;
+
+  function setAmount(amt, btn) {
+    currentAmount = amt;
+    document.getElementById('btn-amount').textContent = amt.toLocaleString();
+    document.getElementById('custom-amount').value = '';
+    document.querySelectorAll('.donate-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    updateImpact(amt);
+  }
+
+  function updateImpact(amt) {
+    var msg = document.getElementById('impact-msg');
+    if (amt <= 50) msg.textContent = 'GH₵ 50 provides emergency food for one person';
+    else if (amt <= 100) msg.textContent = 'GH₵ 100 feeds a family for a week';
+    else if (amt <= 200) msg.textContent = 'GH₵ 200 provides school supplies for a child';
+    else if (amt <= 500) msg.textContent = 'GH₵ 500 equips a child fully for school';
+    else msg.textContent = 'GH₵ 1,000 sponsors an entire medical outreach';
+  }
+
+  document.getElementById('custom-amount').addEventListener('input', function() {
+    var v = parseInt(this.value) || 0;
+    if (v > 0) {
+      currentAmount = v;
+      document.getElementById('btn-amount').textContent = v.toLocaleString();
+      document.querySelectorAll('.donate-btn').forEach(function(b){ b.classList.remove('active'); });
+      updateImpact(v);
+    }
+  });
+
+  function handleDonate() {
+    alert('Thank you for your generous heart! 🙏\n\nCall or WhatsApp us to complete your donation:\n• 0549 627 762\n• 0539 857 819\n\nAmount: GH₵ ' + currentAmount.toLocaleString());
+  }
+
+  function handleVolunteer() {
+    alert('Thank you for wanting to make a difference! 🌟\n\nWe will be in touch with you shortly.');
+  }
+</script>
+</body>
+</html>
